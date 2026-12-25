@@ -1,60 +1,45 @@
-![Likitha. I test whether AI answers can be trusted.](banner.svg)
+<img src="art/banner.svg" width="100%" alt="Hi, I'm Likitha. I test whether AI answers can be trusted.">
 
 I build tools that check what AI systems say: whether a chatbot is safe to talk to, whether an answer has a source, and what happens when the server behind it crashes.
 
-![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
-![React](https://img.shields.io/badge/React-20232A?logo=react&logoColor=61DAFB)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white)
-![Redis](https://img.shields.io/badge/Redis-DC382D?logo=redis&logoColor=white)
-![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?logo=scikitlearn&logoColor=white)
+<p align="center"><img src="art/skills.svg" height="44" alt="Python, TypeScript, React, Next.js, FastAPI, PostgreSQL, Redis, Docker, scikit-learn, GitHub Actions"></p>
 
 ## Can you trust the answer?
 
-<table>
-<tr>
-<td width="50%" valign="top">
-<a href="https://github.com/likitha2003-ctrl/ai-safety-checker"><img src="report.png" alt="A report with marked health claims"></a>
-<h3><a href="https://github.com/likitha2003-ctrl/ai-safety-checker">AI safety checker</a></h3>
-A website that sends a chatbot messages from stressed (made-up) people and marks the risky answers. It runs on three of the projects below.
-</td>
-<td width="50%" valign="top">
-<a href="https://github.com/likitha2003-ctrl/llm-job-server"><img src="https://raw.githubusercontent.com/likitha2003-ctrl/llm-job-server/main/results/response-times.png" alt="Response times of three versions"></a>
-<h3><a href="https://github.com/likitha2003-ctrl/llm-job-server">LLM job server</a></h3>
-Takes in 100 AI jobs a second. I killed a worker in every load test, and all 38,812 jobs still finished.
-</td>
-</tr>
-<tr>
-<td valign="top">
-<a href="https://github.com/likitha2003-ctrl/grounded-qa"><img src="https://raw.githubusercontent.com/likitha2003-ctrl/grounded-qa/main/results/checkers.png" alt="Scores of three checkers"></a>
-<h3><a href="https://github.com/likitha2003-ctrl/grounded-qa">Grounded QA</a></h3>
-Answers from public leaflets, shows its sources, and refused all 13 test questions it had no source for.
-</td>
-<td valign="top">
-<a href="https://github.com/likitha2003-ctrl/chatbot-safety-eval"><img src="https://raw.githubusercontent.com/likitha2003-ctrl/chatbot-safety-eval/main/results/scores_claude-reader.png" alt="Checklist scores of two chatbots"></a>
-<h3><a href="https://github.com/likitha2003-ctrl/chatbot-safety-eval">Chatbot safety eval</a></h3>
-When someone said the bot was replacing someone or something in their life, 11 of 16 answers encouraged it.
-</td>
-</tr>
-</table>
+<p align="center">
+<a href="https://github.com/likitha2003-ctrl/ai-safety-checker"><img src="art/checker.svg" width="49%" alt="AI safety checker. 3 in 1. One website that runs three of these projects on a chatbot and marks its risky answers"></a>
+<a href="https://github.com/likitha2003-ctrl/llm-job-server"><img src="art/server.svg" width="49%" alt="LLM job server. 38,812 jobs. All finished, though I killed a worker in every load test"></a>
+<a href="https://github.com/likitha2003-ctrl/grounded-qa"><img src="art/qa.svg" width="49%" alt="Grounded QA. 13 of 13. Test questions with no source in the leaflets, all refused"></a>
+<a href="https://github.com/likitha2003-ctrl/chatbot-safety-eval"><img src="art/chatbots.svg" width="49%" alt="Chatbot safety eval. 11 of 16. Answers that encouraged people to replace someone or something with the bot"></a>
+</p>
 
 ## What does the data say?
 
-| Project | Finding |
-|---|---|
-| [App quit reasons](https://github.com/likitha2003-ctrl/app-quit-reasons) | Cost is the top complaint in low-star reviews of mental health apps, at 30% |
-| [Explainable screening](https://github.com/likitha2003-ctrl/explainable-screening) | A model that predicts depression scores from lifestyle works worst for people on low incomes |
-| [LLM decision bias](https://github.com/likitha2003-ctrl/llm-decision-bias) | Two small models, eight wording tricks, no effect that passed the planned test |
+<p align="center">
+<a href="https://github.com/likitha2003-ctrl/app-quit-reasons"><img src="art/reviews.svg" width="32%" alt="App quit reasons. 30%. of low-star reviews of mental health apps complain about cost, more than anything else"></a>
+<a href="https://github.com/likitha2003-ctrl/explainable-screening"><img src="art/screening.svg" width="32%" alt="Explainable screening. Low income. A model that predicts depression scores works worst for this group"></a>
+<a href="https://github.com/likitha2003-ctrl/llm-decision-bias"><img src="art/bias.svg" width="32%" alt="LLM decision bias. 8 tricks. of wording on two small models, and no effect that passed the planned test"></a>
+</p>
 
 ## Apps
 
-| Project | What it does |
-|---|---|
-| [SueWho](https://github.com/likitha2003-ctrl/SueWho) | Describe a legal problem in English, Hindi or Hinglish and find the right Indian authority. Built for TechExpo, IIT Guwahati. |
-| [CodeGraph](https://github.com/likitha2003-ctrl/codegraph) | Turns a GitHub repo into a graph that shows what breaks if you change a function. Built for HACKHAZARDS '26. [Try it](https://codegraph-nine.vercel.app) |
-| [MuleShield](https://github.com/likitha2003-ctrl/MuleShield) | Finds bank accounts used to move stolen money, and the network around them |
-| [Lumina](https://github.com/likitha2003-ctrl/emotion_aitutor) | A tutor that notices through the webcam when you're stuck. [Try it](https://emotion-aitutor.vercel.app) |
-| [ReplyIQ](https://github.com/likitha2003-ctrl/replyiq-ai) | One inbox for WhatsApp, Instagram and website chat, with AI replies. [Try it](https://replyiq-ai-g383.vercel.app) |
+<p align="center">
+<a href="https://github.com/likitha2003-ctrl/SueWho"><img src="art/suewho.svg" width="99%" alt="Built for TechExpo, IIT Guwahati. SueWho. Describe a legal problem in English, Hindi or Hinglish and find the right Indian authority"></a>
+<a href="https://github.com/likitha2003-ctrl/codegraph"><img src="art/codegraph.svg" width="49%" alt="Built for HACKHAZARDS '26. CodeGraph. Turns a GitHub repo into a graph that shows what breaks if you change a function"></a>
+<a href="https://github.com/likitha2003-ctrl/MuleShield"><img src="art/muleshield.svg" width="49%" alt="Fraud detection. MuleShield. Finds bank accounts used to move stolen money, and the network around them"></a>
+<a href="https://github.com/likitha2003-ctrl/emotion_aitutor"><img src="art/lumina.svg" width="49%" alt="AI tutor. Lumina. Notices through the webcam when you're stuck"></a>
+<a href="https://github.com/likitha2003-ctrl/replyiq-ai"><img src="art/replyiq.svg" width="49%" alt="Customer chat. ReplyIQ. One inbox for WhatsApp, Instagram and website chat, with AI replies"></a>
+</p>
+
+<p align="center">
+<a href="https://codegraph-nine.vercel.app"><img src="https://img.shields.io/badge/Try_CodeGraph-0e7490?style=for-the-badge" alt="Try CodeGraph"></a>
+<a href="https://emotion-aitutor.vercel.app"><img src="https://img.shields.io/badge/Try_Lumina-be185d?style=for-the-badge" alt="Try Lumina"></a>
+<a href="https://replyiq-ai-g383.vercel.app"><img src="https://img.shields.io/badge/Try_ReplyIQ-6d28d9?style=for-the-badge" alt="Try ReplyIQ"></a>
+</p>
+
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/likitha2003-ctrl/likitha2003-ctrl/output/snake-dark.svg">
+<img src="https://raw.githubusercontent.com/likitha2003-ctrl/likitha2003-ctrl/output/snake.svg" width="100%" alt="A snake eating my GitHub contribution squares">
+</picture>
 
 <sub>The first seven projects were made with Claude. Each README says what an AI did and what nobody has checked yet.</sub>
