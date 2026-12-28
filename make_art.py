@@ -4,7 +4,7 @@ from html import escape
 from pathlib import Path
 
 OUT = Path(__file__).parent / "art"
-ACCENT, CARD, BORDER, TEXT, MUTED = "#a78bfa", "#161b22", "#30363d", "#f0f6fc", "#b1bac4"
+ACCENT, CARD, BORDER, TEXT, MUTED = "#c73300", "#f5f5f0", "#0a0a0a", "#0a0a0a", "#374151"
 
 
 def text(x: int, y: int, size: int, colour: str, words: str, weight: int = 400) -> str:
@@ -13,10 +13,10 @@ def text(x: int, y: int, size: int, colour: str, words: str, weight: int = 400) 
 
 
 def save(name: str, w: int, h: int, label: str, body: str) -> None:
-    """Write one flat dark box with the given contents."""
+    """Write one flat cream box with the given contents."""
     (OUT / f"{name}.svg").write_text(
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" role="img" aria-label="{escape(label)}">'
-        f'<g font-family="Segoe UI, Helvetica, Arial, sans-serif"><rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="16" fill="{CARD}" stroke="{BORDER}" stroke-width="2"/>'
+        f'<g font-family="Segoe UI, Helvetica, Arial, sans-serif"><rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="4" fill="{CARD}" stroke="{BORDER}" stroke-width="2"/>'
         f"{body}</g></svg>\n",
         encoding="utf-8",
     )

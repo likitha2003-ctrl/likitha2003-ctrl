@@ -35,11 +35,6 @@ You can [try CodeGraph](https://codegraph-nine.vercel.app) in your browser.
 </picture>
 
 <picture>
-<source media="(prefers-color-scheme: light)" srcset="https://www.gitskins.com/api/section/atlas-log?username=likitha2003-ctrl&mode=light&v=2026-11-11">
-<img src="https://www.gitskins.com/api/section/atlas-log?username=likitha2003-ctrl&mode=dark&v=2026-11-11" width="100%" alt="The last 26 weeks of contributions, the streak and the year">
-</picture>
-
-<picture>
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/likitha2003-ctrl/likitha2003-ctrl/output/snake-dark.svg">
 <img src="https://raw.githubusercontent.com/likitha2003-ctrl/likitha2003-ctrl/output/snake.svg" width="100%" alt="A snake eating my GitHub contribution squares">
 </picture>
