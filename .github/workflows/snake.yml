@@ -19,8 +19,8 @@ jobs:
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
-            dist/snake.svg?color_snake=#be185d&color_dots=#ebedf0,#ddd6fe,#a78bfa,#7c3aed,#4c1d95
-            dist/snake-dark.svg?color_snake=#fb923c&color_dots=#161b22,#3b1d6e,#6d28d9,#a855f7,#f0abfc
+            dist/snake.svg?color_snake=#7c3aed&color_dots=#ebedf0,#ddd6fe,#a78bfa,#7c3aed,#4c1d95
+            dist/snake-dark.svg?color_snake=#f0f6fc&color_dots=#161b22,#3b2a6b,#5b46a0,#8067d0,#a78bfa
       # The pictures live on their own branch, so main keeps a clean history.
       - name: Save the pictures
         env:

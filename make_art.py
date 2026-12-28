@@ -1,42 +1,48 @@
-"""Draws the project cards on the profile page into art/. The banner is edited by hand."""
+"""Draws the banner and project cards on the profile page into art/."""
 
 from html import escape
 from pathlib import Path
 
 OUT = Path(__file__).parent / "art"
-PURPLE, CYAN, GREEN, PINK = "#6d28d9", "#0e7490", "#15803d", "#be185d"
+ACCENT, CARD, BORDER, TEXT, MUTED = "#a78bfa", "#161b22", "#30363d", "#f0f6fc", "#b1bac4"
 
 
-def card(name: str, colour: str, title: str, big: str, lines: list[str], w: int = 600, h: int = 270, size: int = 78) -> None:
-    """Write one dark card that glows in a colour, with a title, large words and a few lines of text."""
-    y = 70 + size + 14
-    body = "".join(f'<text x="34" y="{y + 44 + 31 * i}" font-size="23" fill="#e9e5f8">{escape(s)}</text>' for i, s in enumerate(lines))
-    label = escape(f"{title}. {big}. {' '.join(lines)}")
+def text(x: int, y: int, size: int, colour: str, words: str, weight: int = 400) -> str:
+    """Return one line of text."""
+    return f'<text x="{x}" y="{y}" font-size="{size}" font-weight="{weight}" fill="{colour}">{escape(words)}</text>'
+
+
+def save(name: str, w: int, h: int, label: str, body: str) -> None:
+    """Write one flat dark box with the given contents."""
     (OUT / f"{name}.svg").write_text(
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h + 12}" role="img" aria-label="{label}"><defs>'
-        f'<linearGradient id="g" x2="1" y2="1"><stop offset=".15" stop-color="#0d0b1f"/><stop offset="1" stop-color="{colour}"/></linearGradient></defs>'
-        f'<g font-family="Segoe UI, Helvetica, Arial, sans-serif" fill="#fff"><rect x="2" y="2" width="{w - 4}" height="{h - 4}" rx="24" fill="url(#g)" stroke="{colour}" stroke-width="3"/>'
-        f'<text x="34" y="56" font-size="26" font-weight="600">{escape(title)}</text><text x="32" y="{y}" font-size="{size}" font-weight="800">{escape(big)}</text>{body}</g></svg>',
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" role="img" aria-label="{escape(label)}">'
+        f'<g font-family="Segoe UI, Helvetica, Arial, sans-serif"><rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="16" fill="{CARD}" stroke="{BORDER}" stroke-width="2"/>'
+        f"{body}</g></svg>\n",
         encoding="utf-8",
     )
 
 
+def banner() -> None:
+    """Draw the name and tagline."""
+    tagline = "I test whether AI answers can be trusted."
+    body = text(56, 72, 30, MUTED, "Hi, I'm") + text(52, 152, 88, TEXT, "Likitha", 800) + text(56, 208, 30, ACCENT, tagline)
+    save("banner", 1200, 250, f"Hi, I'm Likitha. {tagline}", body)
+
+
+def card(name: str, fact: str, title: str, lines: list[str]) -> None:
+    """Draw one project: a short fact in the accent colour, the name, then what it does."""
+    body = text(34, 54, 23, ACCENT, fact, 600) + text(33, 114, 46, TEXT, title, 700)
+    body += "".join(text(34, 164 + 32 * i, 23, MUTED, line) for i, line in enumerate(lines))
+    save(name, 600, 226, f"{title}. {fact}. {' '.join(lines)}", body)
+
+
 def main() -> None:
-    """Draw every card."""
-    card("checker", PURPLE, "AI safety checker", "3 in 1", ["One website that runs three of these projects", "on a chatbot and marks its risky answers"])
-    card("server", CYAN, "LLM job server", "38,812 jobs", ["All finished, though I killed a worker", "in every load test"])
-    card("qa", GREEN, "Grounded QA", "13 of 13", ["Test questions with no source in the leaflets,", "all refused"])
-    card("chatbots", PINK, "Chatbot safety eval", "11 of 16", ["Answers that encouraged people to replace", "someone or something with the bot"])
-    small = {"w": 400, "h": 284, "size": 60}
-    card("reviews", PINK, "App quit reasons", "30%", ["of low-star reviews of mental", "health apps complain about", "cost, more than anything else"], **small)
-    card("screening", PURPLE, "Explainable screening", "Low income", ["A model that predicts", "depression scores works", "worst for this group"], **{**small, "size": 52})
-    card("bias", CYAN, "LLM decision bias", "8 tricks", ["of wording on two small", "models, and no effect that", "passed the planned test"], **small)
-    app = {"h": 242, "size": 50}
-    card("suewho", PURPLE, "Built for TechExpo, IIT Guwahati", "SueWho", ["Describe a legal problem in English, Hindi or Hinglish and find the right Indian authority"], w=1200, h=216, size=54)
-    card("codegraph", CYAN, "Built for HACKHAZARDS '26", "CodeGraph", ["Turns a GitHub repo into a graph that shows", "what breaks if you change a function"], **app)
-    card("muleshield", GREEN, "Fraud detection", "MuleShield", ["Finds bank accounts used to move stolen", "money, and the network around them"], **app)
-    card("lumina", PINK, "AI tutor", "Lumina", ["Notices through the webcam", "when you're stuck"], **app)
-    card("replyiq", PURPLE, "Customer chat", "ReplyIQ", ["One inbox for WhatsApp, Instagram", "and website chat, with AI replies"], **app)
+    """Draw everything."""
+    banner()
+    card("codegraph", "Built for HACKHAZARDS '26", "CodeGraph", ["Turns a GitHub repo into a graph that shows", "what breaks if you change a function"])
+    card("suewho", "Built for TechExpo, IIT Guwahati", "SueWho", ["Describe a legal problem in English, Hindi or", "Hinglish and find the right Indian authority"])
+    card("server", "38,812 jobs finished", "LLM job server", ["Nothing was lost, though I killed a worker", "in every load test"])
+    card("checker", "Three projects in one website", "AI safety checker", ["Runs three of my projects on a chatbot", "and marks its risky answers"])
 
 
 if __name__ == "__main__":
